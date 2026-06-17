@@ -1,0 +1,27 @@
+[project]
+name = "pdf2md"
+version = "0.1.0"
+description = "PDF to Markdown/MDX converter driven by a local Ollama model (no cloud AI), modeled on the pdf2mdx skill."
+requires-python = ">=3.11"
+dependencies = [
+    "pypdf>=4",
+    "ollama>=0.3",
+    "python-dotenv>=1",
+    "pillow>=10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+pdf2md = "pdf2md.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
